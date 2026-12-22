@@ -4,7 +4,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import java.io.Serial;
-
+import java.util.Locale;
+import java.util.ResourceBundle;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -15,85 +16,74 @@ public class SpaceInvaders extends JFrame {
 
 	@Serial
     private static final long serialVersionUID = -4905230094675077405L;
+    private final ResourceBundle bundle;
 
-    private static final String TOP_MESSAGE = "Space Invaders <br> Java Version";
-	private static final String INITIAL_MESSAGE = "Ajude-nos, capitão impressionante!!"
-			+ "<br>Os alienígenas estão tentando invadir nosso planeta."
-			+ "<br><br><br>Sua missão:"
-			+ "<br><br>Matar todos os alienígenas invasores antes que eles consigam invadir o planeta Terra."
-			+ "<br>E, de preferência, não morra durante a batalha!"
-			+ "<br><br><br>BOA SORTE!!!";
-
-    private static final String HELP_TOP_MESSAGE = "Ajuda";
-	private static final String HELP_MESSAGE = "Controles: " 
-							+ "<br><br>Movimento à Esquerda: <br>Seta Esquerda do teclado"
-							+ "<br><br>Movimento à Direita: <br>Seta Direita do teclado"
-							+ "<br><br>Atirar: <br>Barra de espaço";
-
-	JFrame frame = new JFrame("Space Invaders");
-	JFrame frame2 = new JFrame("Space Invaders");
-	JFrame frame3 = new JFrame("Ajuda");
+	JFrame gameFrame = new JFrame();
+	JFrame initialFrame = new JFrame();
+	JFrame helpFrame = new JFrame();
 
 	public SpaceInvaders() {
-		String topMessage = "<html><br><br>" + TOP_MESSAGE + "</html>";
-		String message = "<html>" + INITIAL_MESSAGE + "</html>";
+        bundle = getResourceBundle();
 
-        JButton startButton = new JButton("Iniciar Missão");
-		startButton.addActionListener(new ButtonListener());
-		startButton.setBounds(800, 800, 200, 100);
+        String initialHeader = "<html><br><br>" + bundle.getString("initial.header") + "</html>";
+        JLabel initialHeaderLabel = new JLabel(initialHeader, SwingConstants.CENTER);
+        initialHeaderLabel.setFont(new Font("Helvetica", Font.BOLD, 20));
 
-        JButton helpButton = new JButton("Ajuda");
-		helpButton.addActionListener(new HelpButton());
+        String initialText = "<html>" + bundle.getString("initial.text") + "</html>";
+        JLabel initialTextLabel  = new JLabel(initialText, SwingConstants.CENTER);
+        initialTextLabel.setFont(new Font("Helvetica", Font.BOLD, 12));
 
-		JLabel tekst = new JLabel(message, SwingConstants.CENTER);
-		JLabel toptekst = new JLabel(topMessage, SwingConstants.CENTER);
+        JButton startButton = new JButton(bundle.getString("start.mission.button"));
+        startButton.addActionListener(new ButtonListener());
+        startButton.setBounds(800, 800, 200, 100);
 
-		Font font = new Font("Helvetica", Font.BOLD, 12);
-		tekst.setFont(font);
+        JButton helpButton = new JButton(bundle.getString("help.button"));
+        helpButton.addActionListener(new HelpButton());
 
-		Font font2 = new Font("Helvetica", Font.BOLD, 20);
-		toptekst.setFont(font2);
+		initialFrame.setTitle(bundle.getString("initial.title"));
+		initialFrame.add(initialTextLabel);
+		initialFrame.add(initialHeaderLabel, BorderLayout.PAGE_START);
 
-		frame2.setTitle("Space Invaders");
+		JPanel lowerPanel = new JPanel();
+        lowerPanel.add(startButton);
+        lowerPanel.add(helpButton);
 
-		frame2.add(tekst);
-
-		frame2.add(toptekst, BorderLayout.PAGE_START);
-		JPanel nedredel = new JPanel();
-		nedredel.add(helpButton);
-		nedredel.add(startButton);
-
-		frame2.add(nedredel, BorderLayout.PAGE_END);
-		frame2.setSize(500, 500);
-		frame2.setLocationRelativeTo(null);
-		frame2.setVisible(true);
-		frame2.setResizable(false);
+		initialFrame.add(lowerPanel, BorderLayout.PAGE_END);
+		initialFrame.setSize(500, 500);
+		initialFrame.setLocationRelativeTo(null);
+		initialFrame.setVisible(true);
+		initialFrame.setResizable(false);
 
 	}
 
 	public void closeIntro() {
-		frame2.dispose();
-		frame3.dispose();
+		initialFrame.dispose();
+		helpFrame.dispose();
 	}
 
 	public void closeHelp() {
-		frame3.dispose();
+		helpFrame.dispose();
 	}
 
 	static void main() {
 		new SpaceInvaders();
 	}
 
-	private class ButtonListener implements ActionListener {
+    private ResourceBundle getResourceBundle() {
+        return ResourceBundle.getBundle("Game_Text", Locale.of("pt", "BR"));
+    }
+
+    private class ButtonListener implements ActionListener {
 
 		public void actionPerformed(ActionEvent event) {
 
-			frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-			frame.setSize(Commons.BOARD_WIDTH, Commons.BOARD_HEIGHT);
-			frame.getContentPane().add(new Board());
-			frame.setResizable(false);
-			frame.setLocationRelativeTo(null);
-			frame.setVisible(true);
+            gameFrame.setTitle(bundle.getString("game.title"));
+			gameFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+			gameFrame.setSize(Commons.BOARD_WIDTH, Commons.BOARD_HEIGHT);
+			gameFrame.getContentPane().add(new Board());
+			gameFrame.setResizable(false);
+			gameFrame.setLocationRelativeTo(null);
+			gameFrame.setVisible(true);
 			closeIntro();
 
 		}
@@ -107,30 +97,26 @@ public class SpaceInvaders extends JFrame {
 
 	private class HelpButton implements ActionListener {
 		public void actionPerformed(ActionEvent event) {
-			JButton close = new JButton("Fechar");
+			JButton close = new JButton(bundle.getString("close.button"));
 			close.addActionListener(new CloseHelp());
 
-			String topmessage = "<html><br>" + HELP_TOP_MESSAGE + "</html>";
-			String message = "<html>" + HELP_MESSAGE + "</html> ";
-			JLabel tekst = new JLabel(message, SwingConstants.CENTER);
-			JLabel toptekst = new JLabel(topmessage, SwingConstants.CENTER);
+			String helpHeader = "<html><br>" + bundle.getString("help.header") + "</html>";
+            JLabel helpHeaderLabel = new JLabel(helpHeader, SwingConstants.CENTER);
+            helpHeaderLabel.setFont(new Font("Helvetica", Font.BOLD, 20));
 
-			Font font = new Font("Helvetica", Font.BOLD, 12);
-			tekst.setFont(font);
+            String helpText = "<html>" + bundle.getString("help.text") + "</html> ";
+            JLabel helpTextLabel = new JLabel(helpText, SwingConstants.CENTER);
+            helpTextLabel.setFont(new Font("Helvetica", Font.BOLD, 12));
 
-			Font font2 = new Font("Helvetica", Font.BOLD, 20);
-			toptekst.setFont(font2);
-
-			frame3.add(tekst);
-
-			frame3.add(toptekst, BorderLayout.PAGE_START);
-
-			frame3.add(close, BorderLayout.PAGE_END);
-			frame3.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-			frame3.setSize(250, 290);
-			frame3.setResizable(false);
-			frame3.setLocationRelativeTo(null);
-			frame3.setVisible(true);
+            helpFrame.setTitle(bundle.getString("help.title"));
+			helpFrame.add(helpTextLabel);
+			helpFrame.add(helpHeaderLabel, BorderLayout.PAGE_START);
+			helpFrame.add(close, BorderLayout.PAGE_END);
+			helpFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+			helpFrame.setSize(250, 290);
+			helpFrame.setResizable(false);
+			helpFrame.setLocationRelativeTo(null);
+			helpFrame.setVisible(true);
 		}
 	}
 }
