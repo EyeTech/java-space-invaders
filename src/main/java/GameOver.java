@@ -1,36 +1,15 @@
+import java.util.Objects;
+
 import javax.swing.ImageIcon;
 
-/**
- * 
- * @author
- */
-public class GameOver extends Sprite implements Commons {
+public class GameOver extends Sprite {
 
-	private final String gameOver = "/img/gameover.png";
-	private int width;
+	private static final String GAME_OVER_IMAGE = "/img/gameover.png";
 
-	/*
-	 * Constructor
-	 */
 	public GameOver() {
-		ImageIcon ii = new ImageIcon(this.getClass().getResource(gameOver));
-
-		setWidth(ii.getImage().getWidth(null));
-
-		setImage(ii.getImage());
+		setImage(new ImageIcon(Objects.requireNonNull(this.getClass().getResource(GAME_OVER_IMAGE))).getImage());
 		setX(0);
 		setY(0);
 	}
 
-	/*
-	 * Getters & Setters
-	 */
-
-	public int getWidth() {
-		return width;
-	}
-
-	public void setWidth(int width) {
-		this.width = width;
-	}
 }

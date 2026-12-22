@@ -1,24 +1,18 @@
 import javax.swing.ImageIcon;
+import java.util.Objects;
 
-/**
- * 
- * @author 
- */
 public class Alien extends Sprite {
 
-    private Bomb bomb;
-    private final String alien = "/img/alien.png";
+    private final Bomb bomb;
+    private static final String ALIEN_IMAGE = "/img/alien.png";
 
-    /*
-     * Constructor
-     */
     public Alien(int x, int y) {
+
         this.x = x;
         this.y = y;
 
         bomb = new Bomb(x, y);
-        ImageIcon ii = new ImageIcon(this.getClass().getResource(alien));
-        setImage(ii.getImage());
+        setImage(new ImageIcon(Objects.requireNonNull(this.getClass().getResource(ALIEN_IMAGE))).getImage());
 
     }
 
@@ -26,11 +20,7 @@ public class Alien extends Sprite {
         this.x += direction;
     }
 
-    /*
-     * Getters & Setters
-     */
-    
-	public Bomb getBomb() {
+ 	public Bomb getBomb() {
 		return bomb;
 	}
 

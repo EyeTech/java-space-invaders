@@ -1,28 +1,23 @@
+import java.awt.Image;
 import java.awt.event.KeyEvent;
+import java.util.Objects;
 
 import javax.swing.ImageIcon;
 
-/**
- * 
- * @author
- */
-public class Player extends Sprite implements Commons {
+public class Player extends Sprite {
 
-	private final int START_Y = 400;
-	private final int START_X = 270;
+	private static final int START_Y = 400;
+	private static final int START_X = 270;
 
-	private final String player = "/img/craft.png";
-	private int width;
+	private static final String CRAFT_IMAGE = "/img/craft.png";
+	private final int width;
 
-	/*
-	 * Constructor
-	 */
 	public Player() {
-		ImageIcon ii = new ImageIcon(this.getClass().getResource(player));
+		Image image = new ImageIcon(Objects.requireNonNull(this.getClass().getResource(CRAFT_IMAGE))).getImage();
 
-		width = ii.getImage().getWidth(null);
+		width = image.getWidth(null);
 
-		setImage(ii.getImage());
+		setImage(image);
 		setX(START_X);
 		setY(START_Y);
 	}
@@ -31,8 +26,8 @@ public class Player extends Sprite implements Commons {
 		x += dx;
 		if (x <= 2)
 			x = 2;
-		if (x >= BOARD_WIDTH - 2 * width)
-			x = BOARD_WIDTH - 2 * width;
+		if (x >= Commons.BOARD_WIDTH - 2 * width)
+			x = Commons.BOARD_WIDTH - 2 * width;
 	}
 
 	public void keyPressed(KeyEvent e) {

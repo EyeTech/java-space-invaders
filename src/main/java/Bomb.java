@@ -1,23 +1,17 @@
 import javax.swing.ImageIcon;
+import java.util.Objects;
 
-/**
- * 
- * @author 
- */
 public class Bomb extends Sprite {
 
-	private final String bomb = "/img/bomb.png";
+	private static final String IMAGE_LOCATION = "/img/bomb.png";
 	private boolean destroyed;
 
-	/*
-	 * Constructor
-	 */
 	public Bomb(int x, int y) {
-		setDestroyed(true);
+
+        setDestroyed(true);
 		this.x = x;
 		this.y = y;
-		ImageIcon ii = new ImageIcon(this.getClass().getResource(bomb));
-		setImage(ii.getImage());
+		setImage(new ImageIcon(Objects.requireNonNull(this.getClass().getResource(IMAGE_LOCATION))).getImage());
 	}
 
 	public void setDestroyed(boolean destroyed) {

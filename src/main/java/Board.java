@@ -1,61 +1,48 @@
 import java.awt.Color;
-import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Graphics;
+import java.awt.Image;
 import java.awt.Toolkit;
+
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-
+import java.io.Serial;
 import java.util.ArrayList;
-import java.util.Iterator;
+import java.util.List;
+import java.util.Objects;
 import java.util.Random;
 
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
-import javax.imageio.ImageIO;
 
-/**
- * 
- * @author
- */
-public class Board extends JPanel implements Runnable, Commons {
+public class Board extends JPanel implements Runnable {
 
-	/**
-	 * 
-	 */
+    @Serial
 	private static final long serialVersionUID = 1L;
 
-	private Dimension d;
-	private ArrayList aliens;
+	private List<Alien> aliens;
 	private Player player;
 	private Shot shot;
-	private GameOver gameend;
-	private Won vunnet;
 
-	private int alienX = 150;
-	private int alienY = 25;
+	private static final int ALIEN_X = 150;
+	private static final int ALIEN_Y = 25;
 	private int direction = -1;
 	private int deaths = 0;
 
-	private boolean ingame = true;
-	private boolean havewon = true;
-	private final String expl = "/img/explosion.png";
-	private final String alienpix = "/img/alien.png";
+	private boolean inGame = true;
+	private boolean haveWon = true;
+	private static final String EXPLOSION_IMAGE = "/img/explosion.png";
+	private static final String ALIEN_IMAGE = "/img/alien.png";
 	private String message = "Seu planeta nos pertence agora...";
 
 	private Thread animator;
 
-	/*
-	 * Constructor
-	 */
 	public Board() {
 		addKeyListener(new TAdapter());
 		setFocusable(true);
-		d = new Dimension(BOARD_WIDTH, BOARD_HEIGTH);
 		setBackground(Color.black);
 
-		gameInit();
 		setDoubleBuffered(true);
 	}
 
@@ -65,14 +52,13 @@ public class Board extends JPanel implements Runnable, Commons {
 	}
 
 	public void gameInit() {
-		aliens = new ArrayList();
+        Image alienImage = new ImageIcon(Objects.requireNonNull(this.getClass().getResource(ALIEN_IMAGE))).getImage();
 
-		ImageIcon ii = new ImageIcon(this.getClass().getResource(alienpix));
-
-		for (int i = 0; i < 4; i++) {
+        aliens = new ArrayList<>();
+        for (int i = 0; i < 4; i++) {
 			for (int j = 0; j < 6; j++) {
-				Alien alien = new Alien(alienX + 18 * j, alienY + 18 * i);
-				alien.setImage(ii.getImage());
+				Alien alien = new Alien(ALIEN_X + 18 * j, ALIEN_Y + 18 * i);
+				alien.setImage(alienImage);
 				aliens.add(alien);
 			}
 		}
@@ -80,138 +66,124 @@ public class Board extends JPanel implements Runnable, Commons {
 		player = new Player();
 		shot = new Shot();
 
-		if (animator == null || !ingame) {
+		if (animator == null || !inGame) {
 			animator = new Thread(this);
 			animator.start();
 		}
 	}
 
-	public void drawAliens(Graphics g) {
-		Iterator it = aliens.iterator();
+	public void drawAliens(Graphics graphics) {
 
-		while (it.hasNext()) {
-			Alien alien = (Alien) it.next();
+        for (Alien alien : aliens) {
+            if (alien.isVisible()) {
+                graphics.drawImage(alien.getImage(), alien.getX(), alien.getY(), this);
+            }
 
-			if (alien.isVisible()) {
-				g.drawImage(alien.getImage(), alien.getX(), alien.getY(), this);
-			}
-
-			if (alien.isDying()) {
-				alien.die();
-			}
-		}
+            if (alien.isDying()) {
+                alien.die();
+            }
+        }
 	}
 
-	public void drawPlayer(Graphics g) {
+	public void drawPlayer(Graphics graphics) {
 		if (player.isVisible()) {
-			g.drawImage(player.getImage(), player.getX(), player.getY(), this);
+			graphics.drawImage(player.getImage(), player.getX(), player.getY(), this);
 		}
 
 		if (player.isDying()) {
 			player.die();
-			havewon = false;
-			ingame = false;
+			haveWon = false;
+			inGame = false;
 		}
 	}
 
-	public void drawGameEnd(Graphics g) {
-		g.drawImage(gameend.getImage(), 0, 0, this);
-	}
-
-	public void drawShot(Graphics g) {
+	public void drawShot(Graphics graphics) {
 		if (shot.isVisible())
-			g.drawImage(shot.getImage(), shot.getX(), shot.getY(), this);
+			graphics.drawImage(shot.getImage(), shot.getX(), shot.getY(), this);
 	}
 
-	public void drawBombing(Graphics g) {
-		Iterator i3 = aliens.iterator();
+	public void drawBombing(Graphics graphics) {
 
-		while (i3.hasNext()) {
-			Alien a = (Alien) i3.next();
+        for (Alien alien : aliens) {
+            Bomb bomb = alien.getBomb();
 
-			Bomb b = a.getBomb();
+            if (!bomb.isDestroyed()) {
+                graphics.drawImage(bomb.getImage(), bomb.getX(), bomb.getY(), this);
+            }
+        }
 
-			if (!b.isDestroyed()) {
-				g.drawImage(b.getImage(), b.getX(), b.getY(), this);
-			}
-		}
 	}
 
-	public void paint(Graphics g) {
-		super.paint(g);
+	public void paint(Graphics graphics) {
+		super.paint(graphics);
 
-		g.setColor(Color.black);
-		g.fillRect(0, 0, d.width, d.height);
-		g.setColor(Color.green);
+		graphics.setColor(Color.black);
+		graphics.fillRect(0, 0, Commons.BOARD_WIDTH, Commons.BOARD_HEIGHT);
+		graphics.setColor(Color.green);
 
-		if (ingame) {
-
-			g.drawLine(0, GROUND, BOARD_WIDTH, GROUND);
-			drawAliens(g);
-			drawPlayer(g);
-			drawShot(g);
-			drawBombing(g);
+		if (inGame) {
+			graphics.drawLine(0, Commons.GROUND, Commons.BOARD_WIDTH, Commons.GROUND);
+			drawAliens(graphics);
+			drawPlayer(graphics);
+			drawShot(graphics);
+			drawBombing(graphics);
 		}
 
 		Toolkit.getDefaultToolkit().sync();
-		g.dispose();
+		graphics.dispose();
 	}
 
 	public void gameOver() {
-		Graphics g = this.getGraphics();
+		Graphics graphics = this.getGraphics();
 
-		gameend = new GameOver();
-		vunnet = new Won();
+		GameOver gameOver = new GameOver();
+		Won won = new Won();
 
-		// g.setColor(Color.black);
-		g.fillRect(0, 0, BOARD_WIDTH, BOARD_HEIGTH);
-		if (havewon == true) {
-			g.drawImage(vunnet.getImage(), 0, 0, this);
+		// graphics.setColor(Color.black);
+		graphics.fillRect(0, 0, Commons.BOARD_WIDTH, Commons.BOARD_HEIGHT);
+		if (haveWon) {
+			graphics.drawImage(won.getImage(), 0, 0, this);
 		} else {
-			g.drawImage(gameend.getImage(), 0, 0, this);
+			graphics.drawImage(gameOver.getImage(), 0, 0, this);
 		}
-		g.setColor(new Color(0, 32, 48));
-		g.fillRect(50, BOARD_WIDTH / 2 - 30, BOARD_WIDTH - 100, 50);
-		g.setColor(Color.white);
-		g.drawRect(50, BOARD_WIDTH / 2 - 30, BOARD_WIDTH - 100, 50);
 
-		Font small = new Font("Helvetica", Font.BOLD, 14);
-		FontMetrics metr = this.getFontMetrics(small);
+        graphics.setColor(new Color(0, 32, 48));
+		graphics.fillRect(50, Commons.BOARD_WIDTH / 2 - 30, Commons.BOARD_WIDTH - 100, 50);
+		graphics.setColor(Color.white);
+		graphics.drawRect(50, Commons.BOARD_WIDTH / 2 - 30, Commons.BOARD_WIDTH - 100, 50);
 
-		g.setColor(Color.white);
-		g.setFont(small);
-		g.drawString(message, (BOARD_WIDTH - metr.stringWidth(message)) / 2,
-				BOARD_WIDTH / 2);
+		Font fontSize14 = new Font("Helvetica", Font.BOLD, 14);
+		FontMetrics fontMetrics = this.getFontMetrics(fontSize14);
+
+		graphics.setColor(Color.white);
+		graphics.setFont(fontSize14);
+		graphics.drawString(message,
+                (Commons.BOARD_WIDTH - fontMetrics.stringWidth(message)) / 2,
+                Commons.BOARD_WIDTH / 2);
 	}
 
 	public void animationCycle() {
-		if (deaths == NUMBER_OF_ALIENS_TO_DESTROY) {
-			ingame = false;
-			message = "Parabéns! Você salvou a galáxia!";
+		if (deaths == Commons.NUMBER_OF_ALIENS_TO_DESTROY) {
+			inGame = false;
+			message = "Parab?ns! Voc? salvou a gal?xia!";
 		}
 
-		// player
-
 		player.act();
-
+        Image explosionImage = new ImageIcon(Objects.requireNonNull(this.getClass().getResource(EXPLOSION_IMAGE))).getImage();
 		// shot
 		if (shot.isVisible()) {
-			Iterator it = aliens.iterator();
 			int shotX = shot.getX();
-			int shotY = shot.getY();
+            int shotY = shot.getY();
 
-			while (it.hasNext()) {
-				Alien alien = (Alien) it.next();
+            for (Alien alien : aliens) {
 				int alienX = alien.getX();
 				int alienY = alien.getY();
 
 				if (alien.isVisible() && shot.isVisible()) {
-					if (shotX >= (alienX) && shotX <= (alienX + ALIEN_WIDTH)
+					if (shotX >= (alienX) && shotX <= (alienX + Commons.ALIEN_WIDTH)
 							&& shotY >= (alienY)
-							&& shotY <= (alienY + ALIEN_HEIGHT)) {
-						ImageIcon ii = new ImageIcon(getClass().getResource(
-								expl));
-						alien.setImage(ii.getImage());
+							&& shotY <= (alienY + Commons.ALIEN_HEIGHT)) {
+						alien.setImage(explosionImage);
 						alien.setDying(true);
 						deaths++;
 						shot.die();
@@ -228,89 +200,74 @@ public class Board extends JPanel implements Runnable, Commons {
 		}
 
 		// aliens
+		for (Alien alien : aliens) {
+			int alienX = alien.getX();
 
-		Iterator it1 = aliens.iterator();
-
-		while (it1.hasNext()) {
-			Alien a1 = (Alien) it1.next();
-			int x = a1.getX();
-
-			if (x >= BOARD_WIDTH - BORDER_RIGHT && direction != -1) {
+            // TODO - alien should know direction of travel, add to Alien class
+            // check proximity to RH border
+            // if close to border and not moving away from the border, move down
+            // -1 moving towards left border
+			if (alienX >= Commons.BOARD_WIDTH - Commons.BORDER_RIGHT && direction != -1) {
 				direction = -1;
-				Iterator i1 = aliens.iterator();
-				while (i1.hasNext()) {
-					Alien a2 = (Alien) i1.next();
-					a2.setY(a2.getY() + GO_DOWN);
+				for (Alien alienRHBorder : aliens) {
+                    alienRHBorder.setY(alienRHBorder.getY() + Commons.GO_DOWN);
 				}
 			}
 
-			if (x <= BORDER_LEFT && direction != 1) {
+            // check proximity to LH border
+            // if close to border and not moving away from the border, move down
+            // 1 moving towards right border
+			if (alienX <= Commons.BORDER_LEFT && direction != 1) {
 				direction = 1;
-
-				Iterator i2 = aliens.iterator();
-				while (i2.hasNext()) {
-					Alien a = (Alien) i2.next();
-					a.setY(a.getY() + GO_DOWN);
+                for (Alien alienLHBorder : aliens) {
+                    alienLHBorder.setY(alienLHBorder.getY() + Commons.GO_DOWN);
 				}
 			}
 		}
 
-		Iterator it = aliens.iterator();
-
-		while (it.hasNext()) {
-			Alien alien = (Alien) it.next();
+		for (Alien alien : aliens) {
 			if (alien.isVisible()) {
-
-				int y = alien.getY();
-
-				if (y > GROUND - ALIEN_HEIGHT) {
-					havewon = false;
-					ingame = false;
-					message = "Aliens estão invadindo a galáxia!";
+				int alienY = alien.getY();
+				if (alienY > Commons.GROUND - Commons.ALIEN_HEIGHT) {
+					haveWon = false;
+					inGame = false;
+					message = "Aliens est?o invadindo a gal?xia!";
 				}
-
 				alien.act(direction);
 			}
 		}
 
 		// bombs
-
-		Iterator i3 = aliens.iterator();
 		Random generator = new Random();
-
-		while (i3.hasNext()) {
+		for (Alien alien : aliens) {
 			int shot = generator.nextInt(15);
-			Alien a = (Alien) i3.next();
-			Bomb b = a.getBomb();
-			if (shot == CHANCE && a.isVisible() && b.isDestroyed()) {
+			Bomb bomb = alien.getBomb();
+			if (shot == Commons.CHANCE && alien.isVisible() && bomb.isDestroyed()) {
 
-				b.setDestroyed(false);
-				b.setX(a.getX());
-				b.setY(a.getY());
+				bomb.setDestroyed(false);
+				bomb.setX(alien.getX());
+				bomb.setY(alien.getY());
 			}
 
-			int bombX = b.getX();
-			int bombY = b.getY();
+			int bombX = bomb.getX();
+			int bombY = bomb.getY();
 			int playerX = player.getX();
 			int playerY = player.getY();
 
-			if (player.isVisible() && !b.isDestroyed()) {
-				if (bombX >= (playerX) && bombX <= (playerX + PLAYER_WIDTH)
+			if (player.isVisible() && !bomb.isDestroyed()) {
+				if (bombX >= (playerX) && bombX <= (playerX + Commons.PLAYER_WIDTH)
 						&& bombY >= (playerY)
-						&& bombY <= (playerY + PLAYER_HEIGHT)) {
-					ImageIcon ii = new ImageIcon(this.getClass().getResource(
-							expl));
-					player.setImage(ii.getImage());
+						&& bombY <= (playerY + Commons.PLAYER_HEIGHT)) {
+					player.setImage(explosionImage);
 					player.setDying(true);
-					b.setDestroyed(true);
-					;
+					bomb.setDestroyed(true);
 				}
 			}
 
-			if (!b.isDestroyed()) {
-				b.setY(b.getY() + 1);
-				if (b.getY() >= GROUND - BOMB_HEIGHT) {
-					b.setDestroyed(true);
+			if (!bomb.isDestroyed()) {
+				bomb.setY(bomb.getY() + 1);
+				if (bomb.getY() >= Commons.GROUND - Commons.BOMB_HEIGHT) {
+					bomb.setDestroyed(true);
 				}
 			}
 		}
@@ -321,12 +278,12 @@ public class Board extends JPanel implements Runnable, Commons {
 
 		beforeTime = System.currentTimeMillis();
 
-		while (ingame) {
+		while (inGame) {
 			repaint();
 			animationCycle();
 
 			timeDiff = System.currentTimeMillis() - beforeTime;
-			sleep = DELAY - timeDiff;
+			sleep = Commons.DELAY - timeDiff;
 
 			if (sleep < 0)
 				sleep = 1;
@@ -342,23 +299,17 @@ public class Board extends JPanel implements Runnable, Commons {
 
 	private class TAdapter extends KeyAdapter {
 
-		public void keyReleased(KeyEvent e) {
-			player.keyReleased(e);
+		public void keyReleased(KeyEvent keyEvent) {
+			player.keyReleased(keyEvent);
 		}
 
-		public void keyPressed(KeyEvent e) {
+		public void keyPressed(KeyEvent keyEvent) {
 
-			player.keyPressed(e);
-
-			int x = player.getX();
-			int y = player.getY();
-
-			if (ingame) {
-				int key = e.getKeyCode();
-				if (key == KeyEvent.VK_SPACE) {
-
+			player.keyPressed(keyEvent);
+			if (inGame) {
+				if (keyEvent.getKeyCode() == KeyEvent.VK_SPACE) {
 					if (!shot.isVisible())
-						shot = new Shot(x, y);
+						shot = new Shot(player.getX(), player.getY());
 				}
 			}
 		}

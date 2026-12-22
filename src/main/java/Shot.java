@@ -1,19 +1,19 @@
 import javax.swing.ImageIcon;
+import java.util.Objects;
 
 
 public class Shot extends Sprite {
 
-    private String shot = "/img/shot.png";
-    private final int H_SPACE = 6;
-    private final int V_SPACE = 1;
+    private static final String SHOT_IMAGE = "/img/shot.png";
+    private static final int H_SPACE = 6;
+    private static final int V_SPACE = 1;
 
     public Shot() {
     }
 
     public Shot(int x, int y) {
 
-        ImageIcon ii = new ImageIcon(this.getClass().getResource(shot));
-        setImage(ii.getImage());
+        setImage(new ImageIcon(Objects.requireNonNull(this.getClass().getResource(SHOT_IMAGE))).getImage());
         setX(x + H_SPACE);
         setY(y - V_SPACE);
     }

@@ -1,35 +1,16 @@
+import java.util.Objects;
+
 import javax.swing.ImageIcon;
 
-/**
- * 
- * @author 
- */
-public class Won extends Sprite implements Commons{
-    private final String won = "/img/won.jpg";
-    private int width;
+public class Won extends Sprite {
 
-    /*
-     * Constructor
-     */
+    private static final String WON_IMAGE = "/img/won.jpg";
+
     public Won() {
 
-        ImageIcon ii = new ImageIcon(this.getClass().getResource(won));
-
-        width = ii.getImage().getWidth(null); 
-
-        setImage(ii.getImage());
+        setImage(new ImageIcon(Objects.requireNonNull(this.getClass().getResource(WON_IMAGE))).getImage());
         setX(0);
         setY(0);
     }
 
-    /*
-     * Getters & Setters
-     */
-	public int getWidth() {
-		return width;
-	}
-
-	public void setWidth(int width) {
-		this.width = width;
-	}
 }

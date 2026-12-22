@@ -1,9 +1,5 @@
 import java.awt.Image;
 
-/**
- * 
- * @author
- */
 public class Sprite {
 
         private boolean visible;
@@ -13,9 +9,6 @@ public class Sprite {
         protected boolean dying;
         protected int dx;
 
-        /*
-         * Constructor
-         */
         public Sprite() {
             visible = true;
         }
@@ -26,10 +19,6 @@ public class Sprite {
 
         public boolean isVisible() {
             return visible;
-        }
-
-        protected void setVisible(boolean visible) {
-            this.visible = visible;
         }
 
         public void setImage(Image image) {

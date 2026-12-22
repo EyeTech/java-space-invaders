@@ -1,34 +1,30 @@
-import java.awt.*;
-import java.awt.event.*;
-import javax.swing.*;
+import java.awt.BorderLayout;
+import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
-/**
- * 
- * @author 
-*/
-public class SpaceInvaders extends JFrame implements Commons {
+import java.io.Serial;
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -4905230094675077405L;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 
-	private JButton start, help;
-	
-	/*
-	 * Inicio
-	 */
-	private static final String TOP_MESSAGE = "Space Invaders <br> Java Version";
+public class SpaceInvaders extends JFrame {
+
+	@Serial
+    private static final long serialVersionUID = -4905230094675077405L;
+
+    private static final String TOP_MESSAGE = "Space Invaders <br> Java Version";
 	private static final String INITIAL_MESSAGE = "Ajude-nos, capitão impressionante!!"
 			+ "<br>Os alienígenas estão tentando invadir nosso planeta."
 			+ "<br><br><br>Sua missão:"
 			+ "<br><br>Matar todos os alienígenas invasores antes que eles consigam invadir o planeta Terra."
 			+ "<br>E, de preferência, não morra durante a batalha!"
 			+ "<br><br><br>BOA SORTE!!!";
-	/*
-	 * Ajuda
-	 */
-	private static final String HELP_TOP_MESSAGE = "Ajuda";
+
+    private static final String HELP_TOP_MESSAGE = "Ajuda";
 	private static final String HELP_MESSAGE = "Controles: " 
 							+ "<br><br>Movimento à Esquerda: <br>Seta Esquerda do teclado"
 							+ "<br><br>Movimento à Direita: <br>Seta Direita do teclado"
@@ -38,22 +34,19 @@ public class SpaceInvaders extends JFrame implements Commons {
 	JFrame frame2 = new JFrame("Space Invaders");
 	JFrame frame3 = new JFrame("Ajuda");
 
-	/*
-	 * Constructor
-	 */
 	public SpaceInvaders() {
-		String topmessage = "<html><br><br>" + TOP_MESSAGE + "</html>";
+		String topMessage = "<html><br><br>" + TOP_MESSAGE + "</html>";
 		String message = "<html>" + INITIAL_MESSAGE + "</html>";
 
-		start = new JButton("Iniciar Missão");
-		start.addActionListener(new ButtonListener());
-		start.setBounds(800, 800, 200, 100);
+        JButton startButton = new JButton("Iniciar Missão");
+		startButton.addActionListener(new ButtonListener());
+		startButton.setBounds(800, 800, 200, 100);
 
-		help = new JButton("Ajuda");
-		help.addActionListener(new HelpButton());
+        JButton helpButton = new JButton("Ajuda");
+		helpButton.addActionListener(new HelpButton());
 
 		JLabel tekst = new JLabel(message, SwingConstants.CENTER);
-		JLabel toptekst = new JLabel(topmessage, SwingConstants.CENTER);
+		JLabel toptekst = new JLabel(topMessage, SwingConstants.CENTER);
 
 		Font font = new Font("Helvetica", Font.BOLD, 12);
 		tekst.setFont(font);
@@ -67,8 +60,8 @@ public class SpaceInvaders extends JFrame implements Commons {
 
 		frame2.add(toptekst, BorderLayout.PAGE_START);
 		JPanel nedredel = new JPanel();
-		nedredel.add(help);
-		nedredel.add(start);
+		nedredel.add(helpButton);
+		nedredel.add(startButton);
 
 		frame2.add(nedredel, BorderLayout.PAGE_END);
 		frame2.setSize(500, 500);
@@ -87,10 +80,7 @@ public class SpaceInvaders extends JFrame implements Commons {
 		frame3.dispose();
 	}
 
-	/*
-	 * Main
-	 */
-	public static void main(String[] args) {
+	static void main() {
 		new SpaceInvaders();
 	}
 
@@ -99,7 +89,7 @@ public class SpaceInvaders extends JFrame implements Commons {
 		public void actionPerformed(ActionEvent event) {
 
 			frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-			frame.setSize(BOARD_WIDTH, BOARD_HEIGTH);
+			frame.setSize(Commons.BOARD_WIDTH, Commons.BOARD_HEIGHT);
 			frame.getContentPane().add(new Board());
 			frame.setResizable(false);
 			frame.setLocationRelativeTo(null);
