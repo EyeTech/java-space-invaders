@@ -22,8 +22,8 @@ public class SpaceInvaders extends JFrame {
 	JFrame initialFrame = new JFrame();
 	JFrame helpFrame = new JFrame();
 
-	public SpaceInvaders() {
-        bundle = getResourceBundle();
+	public SpaceInvaders(String[] args) {
+        bundle = getResourceBundle(args);
 
         String initialHeader = "<html><br><br>" + bundle.getString("initial.header") + "</html>";
         JLabel initialHeaderLabel = new JLabel(initialHeader, SwingConstants.CENTER);
@@ -65,12 +65,13 @@ public class SpaceInvaders extends JFrame {
 		helpFrame.dispose();
 	}
 
-	static void main() {
-		new SpaceInvaders();
+	static void main(String[] args) {
+		new SpaceInvaders(args);
 	}
 
-    private ResourceBundle getResourceBundle() {
-        return ResourceBundle.getBundle("Game_Text", Locale.of("pt", "BR"));
+    private ResourceBundle getResourceBundle(String[] args) {
+        // Options, pt-BR or en-GB
+        return ResourceBundle.getBundle("Game_Text", Locale.of("en", "GB"));
     }
 
     private class ButtonListener implements ActionListener {
