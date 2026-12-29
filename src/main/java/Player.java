@@ -9,7 +9,7 @@ public class Player extends Sprite {
 	private static final int START_Y = 400;
 	private static final int START_X = 270;
 
-	private static final String CRAFT_IMAGE = "/img/craft.png";
+	private static final String CRAFT_IMAGE = "/images/craft.png";
 	private final int width;
 
 	public Player() {

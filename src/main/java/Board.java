@@ -32,8 +32,8 @@ public class Board extends JPanel implements Runnable {
 
 	private boolean inGame = true;
 	private boolean haveWon = true;
-	private static final String EXPLOSION_IMAGE = "/img/explosion.png";
-	private static final String ALIEN_IMAGE = "/img/alien.png";
+	private static final String EXPLOSION_IMAGE = "/images/explosion.png";
+	private static final String ALIEN_IMAGE = "/images/alien.png";
 	private String message = "Seu planeta nos pertence agora...";
 
 	private Thread animator;

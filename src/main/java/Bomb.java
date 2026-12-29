@@ -3,7 +3,7 @@ import java.util.Objects;
 
 public class Bomb extends Sprite {
 
-	private static final String IMAGE_LOCATION = "/img/bomb.png";
+	private static final String IMAGE_LOCATION = "/images/bomb.png";
 	private boolean destroyed;
 
 	public Bomb(int x, int y) {

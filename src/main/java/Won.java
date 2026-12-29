@@ -4,7 +4,7 @@ import javax.swing.ImageIcon;
 
 public class Won extends Sprite {
 
-    private static final String WON_IMAGE = "/img/won.jpg";
+    private static final String WON_IMAGE = "/images/won.jpg";
 
     public Won() {
 

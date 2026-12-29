@@ -4,7 +4,7 @@ import java.util.Objects;
 public class Alien extends Sprite {
 
     private final Bomb bomb;
-    private static final String ALIEN_IMAGE = "/img/alien.png";
+    private static final String ALIEN_IMAGE = "/images/alien.png";
 
     public Alien(int x, int y) {
 

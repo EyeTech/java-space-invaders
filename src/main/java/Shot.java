@@ -4,7 +4,7 @@ import java.util.Objects;
 
 public class Shot extends Sprite {
 
-    private static final String SHOT_IMAGE = "/img/shot.png";
+    private static final String SHOT_IMAGE = "/images/shot.png";
     private static final int H_SPACE = 6;
     private static final int V_SPACE = 1;
 
