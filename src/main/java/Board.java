@@ -208,7 +208,6 @@ public class Board extends JPanel implements Runnable {
 		for (Alien alien : aliens) {
 			int alienX = alien.getX();
 
-            // TODO - alien should know direction of travel, add to Alien class
             // check proximity to RH border
             // if close to border and not moving away from the border, move down
             // -1 moving towards left border
@@ -236,7 +235,6 @@ public class Board extends JPanel implements Runnable {
 				if (alienY > Commons.GROUND - Commons.ALIEN_HEIGHT) {
 					haveWon = false;
 					inGame = false;
-					message = resourceBundle.getString("aliens.invading");
 				}
 				alien.act(direction);
 			}
@@ -295,7 +293,7 @@ public class Board extends JPanel implements Runnable {
 			try {
 				Thread.sleep(sleep);
 			} catch (InterruptedException e) {
-				System.out.println("interrupted");
+				System.out.println(e.getMessage());
 			}
 			beforeTime = System.currentTimeMillis();
 		}
