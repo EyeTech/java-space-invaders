@@ -4,14 +4,15 @@ import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.Toolkit;
-
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+
 import java.io.Serial;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Random;
+import java.util.ResourceBundle;
 
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
@@ -24,6 +25,7 @@ public class Board extends JPanel implements Runnable {
 	private List<Alien> aliens;
 	private Player player;
 	private Shot shot;
+    private final ResourceBundle resourceBundle;
 
 	private static final int ALIEN_X = 150;
 	private static final int ALIEN_Y = 25;
@@ -34,12 +36,15 @@ public class Board extends JPanel implements Runnable {
 	private boolean haveWon = true;
 	private static final String EXPLOSION_IMAGE = "/images/explosion.png";
 	private static final String ALIEN_IMAGE = "/images/alien.png";
-	private String message = "Seu planeta nos pertence agora...";
+	private String message;
 
 	private Thread animator;
 
-	public Board() {
-		addKeyListener(new TAdapter());
+	public Board(ResourceBundle bundle) {
+		resourceBundle = bundle;
+        message = resourceBundle.getString("loser.text");
+
+        addKeyListener(new TAdapter());
 		setFocusable(true);
 		setBackground(Color.black);
 
@@ -165,7 +170,7 @@ public class Board extends JPanel implements Runnable {
 	public void animationCycle() {
 		if (deaths == Commons.NUMBER_OF_ALIENS_TO_DESTROY) {
 			inGame = false;
-			message = "Parab?ns! Voc? salvou a gal?xia!";
+			message = resourceBundle.getString("winner.text");
 		}
 
 		player.act();
@@ -231,7 +236,7 @@ public class Board extends JPanel implements Runnable {
 				if (alienY > Commons.GROUND - Commons.ALIEN_HEIGHT) {
 					haveWon = false;
 					inGame = false;
-					message = "Aliens est?o invadindo a gal?xia!";
+					message = resourceBundle.getString("aliens.invading");
 				}
 				alien.act(direction);
 			}

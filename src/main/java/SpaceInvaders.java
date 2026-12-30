@@ -86,7 +86,7 @@ public class SpaceInvaders extends JFrame {
             gameFrame.setTitle(bundle.getString("game.title"));
 			gameFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 			gameFrame.setSize(Commons.BOARD_WIDTH, Commons.BOARD_HEIGHT);
-			gameFrame.getContentPane().add(new Board());
+			gameFrame.getContentPane().add(new Board(bundle));
 			gameFrame.setResizable(false);
 			gameFrame.setLocationRelativeTo(null);
 			gameFrame.setVisible(true);
