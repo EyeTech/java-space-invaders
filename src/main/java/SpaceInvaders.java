@@ -18,12 +18,17 @@ public class SpaceInvaders extends JFrame {
     private static final long serialVersionUID = -4905230094675077405L;
     private final ResourceBundle bundle;
 
+    // Initialise to default locale
+    private String language = "pt";
+    private String country = "BR";
+
 	JFrame gameFrame = new JFrame();
 	JFrame initialFrame = new JFrame();
 	JFrame helpFrame = new JFrame();
 
 	public SpaceInvaders(String[] args) {
-        bundle = getResourceBundle(args);
+        processArgs(args);
+        bundle = getResourceBundle(getLanguage(), getCountry());
 
         String initialHeader = "<html><br><br>" + bundle.getString("initial.header") + "</html>";
         JLabel initialHeaderLabel = new JLabel(initialHeader, SwingConstants.CENTER);
@@ -69,9 +74,9 @@ public class SpaceInvaders extends JFrame {
 		new SpaceInvaders(args);
 	}
 
-    private ResourceBundle getResourceBundle(String[] args) {
+    private ResourceBundle getResourceBundle(String language, String country) {
         // Options, pt-BR or en-GB
-        return ResourceBundle.getBundle("Game_Text", Locale.of("en", "GB"));
+        return ResourceBundle.getBundle("Game_Text", Locale.of(language, country));
     }
 
     private class ButtonListener implements ActionListener {
@@ -120,4 +125,21 @@ public class SpaceInvaders extends JFrame {
 			helpFrame.setVisible(true);
 		}
 	}
+
+    private void processArgs(String[] args) {
+        if (args.length != 0) {
+            String[] components = args[0].split("_", 2);
+            if (components.length == 2) {
+                setLanguage(components[0]);
+                setCountry(components[1]);
+            }
+        }
+    }
+
+    private String getLanguage() {return language;}
+    private void setLanguage(String language) {this.language = language;}
+
+    private String getCountry() {return country;}
+    private void setCountry(String country) {this.country = country;}
+
 }
